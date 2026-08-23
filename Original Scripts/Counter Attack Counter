@@ -1,0 +1,60 @@
+=begin
+#--------------------------------------------------------------------------
+    Axel's Counter Attack Counter
+    By: Axel FireForged
+    Requested By: Hee Ho Bro
+#--------------------------------------------------------------------------
+    Terms Of Use:
+    
+    Use In any kind of project except porn games.
+    Credit Axel FireForged in your project
+#--------------------------------------------------------------------------
+    Installation:
+    
+    This script is Plug & Play.
+    Put at the bottom of your project just in case you have a script that 
+    overwrites any of the following:
+    
+    def initialize for Game_Battler
+    def invoke_counter_attack(target, item) for Scene_Battle < Scene_Base
+    
+#--------------------------------------------------------------------------
+    How to Use:
+    
+    This allows Actors/Battlers to track how many times they have countered 
+    in a battle.
+    For example:
+    $game_actors[ID].counter_count? will return a interger that can be assigned
+    to variables, etc.
+#--------------------------------------------------------------------------
+=end
+$imported["AXEL-Counter_Counting"] = true
+class Game_Battler
+  
+  attr_accessor :counter_count
+  
+  # Alias: initialize
+  alias axel_counter_track initialize
+  def initialize
+    axel_counter_track
+    @counter_count = 0
+  end  
+  
+  # New Method: counter_count?
+  def counter_count?
+    return @counter_count.to_i
+  end
+  
+end
+
+
+class Scene_Battle < Scene_Base
+  
+  # Alias: invoke_counter_attack(target, item)
+  alias axel_invoke_counter_attack invoke_counter_attack
+  def invoke_counter_attack(target, item)
+    axel_invoke_counter_attack(target, item)
+    target.counter_count += 1                 
+  end
+
+end
