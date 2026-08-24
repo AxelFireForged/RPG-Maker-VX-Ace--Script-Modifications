@@ -16,7 +16,12 @@
     
     def move_straight(d, turn_ok = true) for Game_Player < Game_Character
     def name for Game_Event < Game_Character
-    
+#--------------------------------------------------------------------------   
+    Updates:
+
+    August 24th 2026: Pushed a quick fix that related to player dashing 
+    making the event move but stuttering, eventually causing a desync.
+    Now its based off the player's real_move_speed.
 #--------------------------------------------------------------------------
     How to Use:
     
@@ -57,11 +62,11 @@ class Game_Player < Game_Character
   def move_straight(d, turn_ok = true)
     axel_mirror_movement(d, turn_ok)
     return unless $game_switches[Axel_MirrorMovement_Config::ENABLE_SWITCH]
-    #return unless moving? 
+    return unless moving? 
     mirror_direction = Axel_MirrorMovement_Config.mirror_dir(d)
     return unless mirror_direction
     Axel_MirrorMovement_Config.mirrored_events.each do |event|
-      event.move_speed = move_speed 
+      event.move_speed = real_move_speed 
       event.move_straight(mirror_direction)
     end
   end
