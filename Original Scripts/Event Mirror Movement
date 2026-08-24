@@ -1,0 +1,75 @@
+=begin
+#--------------------------------------------------------------------------
+    Axel's Event Mirror Movement
+    By: Axel FireForged
+#--------------------------------------------------------------------------
+    Terms Of Use:
+    
+    Use in any kind of project except porn games.
+    Credit Axel FireForged in your project
+#--------------------------------------------------------------------------
+    Installation:
+    
+    This script is Plug & Play.
+    Put at the bottom of your project just in case you have a script that 
+    overwrites any of the following:
+    
+    def move_straight(d, turn_ok = true) for Game_Player < Game_Character
+    def name for Game_Event < Game_Character
+    
+#--------------------------------------------------------------------------
+    How to Use:
+    
+    Turn on the enable switch and put the notetag in the event name.
+    The event should move along with your party leader.
+    I DO NOT plan on supporting 8D Movement.
+    If you do have a version of 8D the event will NOT MOVE.
+    
+#--------------------------------------------------------------------------
+=end
+$imported["AXEL-Event_MirrorMovement"] = true
+module Axel_MirrorMovement_Config
+  
+  ENABLE_SWITCH = 10
+  NOTE_TAG = "<Mirror>"
+  # If you want, replace the numbers after the THENs to change the direction
+  # it mirrors.
+  # 2 = Up | 8 = Down | 4 = Left | 6 = Right
+  def self.mirror_dir(d)
+    case d
+    when 2 then 8 
+    when 8 then 2 
+    when 4 then 6 
+    when 6 then 4 
+    end
+  end
+  
+  # Don't Touch.
+  def self.mirrored_events
+    $game_map.events.each_value.select { |e| e.name.include?(NOTE_TAG) }
+  end
+end
+
+class Game_Player < Game_Character
+  
+  # Alias: move_straight(d, turn_ok = true)
+  alias axel_mirror_movement move_straight
+  def move_straight(d, turn_ok = true)
+    axel_mirror_movement(d, turn_ok)
+    return unless $game_switches[Axel_MirrorMovement_Config::ENABLE_SWITCH]
+    #return unless moving? 
+    mirror_direction = Axel_MirrorMovement_Config.mirror_dir(d)
+    return unless mirror_direction
+    Axel_MirrorMovement_Config.mirrored_events.each do |event|
+      event.move_speed = move_speed 
+      event.move_straight(mirror_direction)
+    end
+  end
+  
+end
+class Game_Event < Game_Character
+  # New Method but Possible Overwrite; Victor has this method. 
+  def name
+    @event.name
+  end
+end
