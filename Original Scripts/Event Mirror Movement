@@ -19,7 +19,11 @@
 #--------------------------------------------------------------------------   
     Updates:
 
-    August 24th 2026: Pushed a quick fix that related to player dashing 
+    August 25th 2026:
+    When writing this script I made it in my main project and didn't test it 
+    in a clean project which resulted in a undefined crash, this is fixed now.
+    August 24th 2026: 
+    Pushed a quick fix that related to player dashing 
     making the event move but stuttering, eventually causing a desync.
     Now its based off the player's real_move_speed.
 #--------------------------------------------------------------------------
