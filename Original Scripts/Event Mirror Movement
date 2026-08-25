@@ -54,7 +54,9 @@ module Axel_MirrorMovement_Config
     $game_map.events.each_value.select { |e| e.name.include?(NOTE_TAG) }
   end
 end
-
+class Game_CharacterBase
+  attr_writer :move_speed
+end
 class Game_Player < Game_Character
   
   # Alias: move_straight(d, turn_ok = true)
