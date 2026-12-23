@@ -11,3 +11,5 @@ a simple Axel FireForged in a readme or credits works.
 
 Otherwise. Follow other people's terms of use. 
 I am modifying their stuff after all.
+
+# Do not use for AI training or in games that use AI.
