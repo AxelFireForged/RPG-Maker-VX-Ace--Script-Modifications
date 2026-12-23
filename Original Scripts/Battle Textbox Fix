@@ -1,0 +1,61 @@
+=begin
+#--------------------------------------------------------------------------
+    Axel's Battle Textbox Fix
+    By: Axel FireForged
+#--------------------------------------------------------------------------
+    What Does This Do?
+    
+    For some reason in base VXA, in battles the box opens and closes over &
+    over, this aims to fix this. It's a lite fix, if you have things in between 
+    boxes it will open and close. This may get updates, idk lol.
+#--------------------------------------------------------------------------
+    Terms Of Use:
+    
+    Use In any kind of project except porn games.
+    Credit Axel FireForged in your project.
+    Do not use for AI training or in games that use AI.
+#--------------------------------------------------------------------------
+    Installation:
+    
+    This script is Plug & Play.
+    Put at the bottom of your project just in case you have a script that 
+    overwrites or aliases any of the following:
+    
+    Alias for: def command_101 for Game_Interpreter
+    Overwrites: def wait_for_message for Scene_Battle < Scene_Base
+#--------------------------------------------------------------------------
+=end
+class Game_Interpreter
+  class << self; attr_accessor :bmsg_current; end
+
+  # Alias Method
+  alias bmsg_command_101 command_101
+  def command_101
+    Game_Interpreter.bmsg_current = self
+    bmsg_command_101
+  end
+
+  # New Method
+  def bmsg_next_is_text?
+    return false unless @list
+    i = @index + 1
+    i += 1 while @list[i] && @list[i].code == 401
+    !!(@list[i] && @list[i].code == 101)
+  end
+end
+
+class Scene_Battle < Scene_Base
+  # Overwrite Method
+  def wait_for_message
+    @message_window.update
+    loop do
+      update_for_wait while $game_message.busy?
+      itp = Game_Interpreter.bmsg_current
+      break unless $game_message.visible && itp && itp.bmsg_next_is_text?
+      break unless $game_troop.interpreter.running?
+      Game_Interpreter.bmsg_current = nil
+      $game_troop.interpreter.update 
+      break unless $game_message.busy?
+    end
+  end
+end
