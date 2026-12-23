@@ -6,6 +6,7 @@
 # and Axel FireForged. 
 # Non Commercial and Commercial use is okay, Blesstama may ask for a free
 # copy if Commercial. 
+# Do not use for AI training or in games that use AI.
 #==============================================================================
 # This script allows you to see the possible order of actions enemies/actors
 # will do during their turn. 
